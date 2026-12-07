@@ -20,7 +20,7 @@ Offline genügt es, `index.html` im Browser zu öffnen. Es braucht keine Install
   - ZE ± ZE (34 + 25)
 - Zehnerübergang: ohne, mit oder beides (bis 20 und bei ZE ± E / ZE ± ZE)
 
-**Jahreszeiten:** Der Hintergrund passt sich automatisch der Jahreszeit an: Frühling mit Kirschblüten, Sommer mit Vögeln, Herbst mit fallendem Laub, Winter mit Schnee und Schneemann. Im Menü lässt sich die Jahreszeit auch fest einstellen.
+**Jahreszeiten:** Der Hintergrund passt sich automatisch der Jahreszeit an: Frühling mit Kirschblüten, Sommer mit Vögeln, Herbst mit fallendem Laub, Winter mit Schnee und Schneemann. Eine Auswahl gibt es nicht.
 
 Gewählte Aufgabenarten kommen ungefähr gleich oft dran. Dazu wählt man 12, 20, 32 oder 48 Aufgaben. Die Einstellungen werden im Browser gespeichert.
 

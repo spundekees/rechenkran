@@ -411,8 +411,6 @@
       <div class="col side">
         <h2>Anzahl Aufgaben</h2>
         <div class="chips" id="countChips"></div>
-        <h2>Jahreszeit</h2>
-        <div class="chips" id="seasonChips"></div>
         <div class="startbar">
           <p class="poolinfo" id="poolInfo"></p>
           <button class="big" id="btnStart">Los geht's! ▶</button>
@@ -465,7 +463,7 @@ const settings = {
   mode: 'mul',                 // mul = Einmaleins, add = Plus & Minus
   rows: [2, 5, 10], mulOps: ['mul'],
   range: 20, addOps: ['plus', 'minus'], cross: ['ohne', 'mit'], types: ['ZE+E', 'ZE+ZE'],
-  count: 20, sound: true, season: 'auto',
+  count: 20, sound: true,
 };
 try { Object.assign(settings, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (e) {}
 const saveSettings = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch (e) {} };
@@ -509,7 +507,6 @@ const saveSettings = () => { try { localStorage.setItem(STORE_KEY, JSON.stringif
 
 /* ---------- Jahreszeiten ---------- */
 function currentSeason() {
-  if (settings.season !== 'auto') return settings.season;
   const m = new Date().getMonth();          // 0 = Januar
   return m >= 2 && m <= 4 ? 'spring' : m <= 7 && m >= 5 ? 'summer' : m >= 8 && m <= 10 ? 'autumn' : 'winter';
 }
@@ -1175,13 +1172,6 @@ function renderMenu() {
     { v: 'ohne', label: 'ohne', sub: s.range === 20 ? ex('13 + 4', '17 − 5') : ex('34 + 5', '47 − 3') },
     { v: 'mit',  label: 'mit',  sub: s.range === 20 ? ex('8 + 5', '13 − 6') : ex('38 + 5', '42 − 7') },
   ], v => s.cross.includes(v), v => { s.cross = toggleIn(s.cross, v); });
-
-  // Jahreszeit
-  chipGroup($('#seasonChips'), [
-    { v: 'auto', label: '📅 Automatisch' }, { v: 'spring', label: '🌷 Frühling' }, { v: 'summer', label: '☀️ Sommer' },
-    { v: 'autumn', label: '🍂 Herbst' }, { v: 'winter', label: '❄️ Winter' },
-  ], v => s.season === v, v => { s.season = v; applySeason(); });
-  [...$('#seasonChips').children].forEach(b => b.classList.remove('big2'));
 
   // Anzahl
   chipGroup($('#countChips'), [12, 20, 32, 48].map(n => ({ v: n, label: String(n) })), v => s.count === v, v => { s.count = v; });
